@@ -1803,6 +1803,10 @@ class DownloadGraphFromS3(luigi.Task):
         """Copies all files: first the graph itself, then :file:`meta/compression.json`."""
         from swh.graph.download import GraphDownloader
 
+        assert (
+            False
+        ), f"Tried to download. complete()={self.complete()}. metadata file: {self._meta()}"
+
         GraphDownloader(
             local_path=self.local_graph_path,
             s3_url=self.s3_graph_path,
