@@ -98,6 +98,11 @@ pub fn bv<MPHF: LoadableSwhidMphf + Sync, R: ExportTableReader>(
     pl.done();
 
     BvComp::with_basename(target_dir)
+        .comp_flags(CompFlags {
+            // Saves 0.5TB out of 4TB on the pre-BFS 2025-10-18 graph
+            residuals: dsi_bitstream::dispatch::codes::Codes::Pi(4),
+            ..Default::default()
+        })
         .par_comp::<BE, _>(sorted_graph)
         .context("Could not build BVGraph from arcs")?;
 
