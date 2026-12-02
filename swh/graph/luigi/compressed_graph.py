@@ -1486,6 +1486,7 @@ class CompressGraph(luigi.Task):
         significant=False,
         description="Flavor for end-to-end check during compression",
     )
+    dataset_name = luigi.OptionalStrParameter()
 
     def requires(self) -> List[luigi.Task]:
         """Returns a :class:`LocalExport` task, and leaves of the compression dependency
@@ -1631,6 +1632,7 @@ class CompressGraph(luigi.Task):
                 "object_types": ",".join(self.object_types),
                 "hostname": socket.getfqdn(),
                 "conf": conf,
+                "graph_name": self.dataset_name,
                 "tool": {
                     "name": "swh.graph",
                     "version": version("swh.graph"),
@@ -1800,6 +1802,10 @@ class DownloadGraphFromS3(luigi.Task):
     def run(self) -> None:
         """Copies all files: first the graph itself, then :file:`meta/compression.json`."""
         from swh.graph.download import GraphDownloader
+
+        assert (
+            False
+        ), f"Tried to download. complete()={self.complete()}. metadata file: {self._meta()}"
 
         GraphDownloader(
             local_path=self.local_graph_path,

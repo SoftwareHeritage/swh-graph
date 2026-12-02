@@ -330,12 +330,21 @@ def list_datasets(
 )
 @click.argument(
     "graph",
-    type=click.Path(
-        writable=True,
-    ),
+    type=click.Path(writable=True),
+)
+@click.argument(
+    "sensitive_graph",
+    default=None,
+    type=click.Path(writable=True),
 )
 @click.pass_context
-def reindex(ctx, force: bool, ef: bool, graph: str):
+def reindex(
+    ctx,
+    force: bool,
+    ef: bool,
+    graph: str,
+    sensitive_graph: Optional[str],
+):
     """Reindex a SWH GRAPH to the latest graph format.
 
     GRAPH should be composed of the graph folder followed by the graph prefix
@@ -403,6 +412,19 @@ def reindex(ctx, force: bool, ef: bool, graph: str):
         if os.path.exists(node2type_fname):
             os.unlink(node2type_fname)
         Rust("swh-graph-node2type", graph, conf=conf).run()
+
+    if sensitive_graph is not None:
+        if force or not os.path.exists("{sensitive_graph}.persons.ef"):
+            Rust(
+                "swh-graph-index",
+                "fullnames-ef",
+                "--num-persons",
+                Path(f"{graph}.persons.count.txt").read_text().strip(),
+                f"{sensitive_graph}.persons",
+                f"{sensitive_graph}.persons.lengths",
+                f"{sensitive_graph}.persons.ef",
+                conf=conf,
+            ).run()
 
 
 @graph_cli_group.command(name="grpc-serve")

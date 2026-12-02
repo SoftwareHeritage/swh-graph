@@ -1026,9 +1026,9 @@ dependencies = [
 
 [[package]]
 name = "common_traits"
-version = "0.12.0"
+version = "0.12.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "13e7c3f277f252af0ff02a8558072a39dadf0a38a21ce24e2bb8be08b55d8db4"
+checksum = "65d0a1296e8d359cb197a8f8289f3d3f77cdb67f1a83d0aeb0820a5b7aea4058"
 dependencies = [
  "anyhow",
  "half",
@@ -1101,7 +1101,7 @@ checksum = "773648b94d0e5d620f64f280777445740e61fe701025087ec8b57f45c791888b"
 
 [[package]]
 name = "counters"
-version = "13.0.1"
+version = "13.1.0"
 dependencies = [
  "anyhow",
  "clap",
@@ -1746,7 +1746,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
 dependencies = [
  "libc",
- "windows-sys 0.59.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -3415,15 +3415,14 @@ checksum = "0ab1bc2a289d34bd04a330323ac98a1b4bc82c9d9fcb1e66b63caa84da26b575"
 
 [[package]]
 name = "openssl"
-version = "0.10.66"
+version = "0.10.82"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9529f4786b70a3e8c61e11179af17ab6188ad8d0ded78c5529441ed39d4bd9c1"
+checksum = "4de8111e94a56adca7ebfe6c365b6d42f99deb69b74b6becacd4204e2f193aa2"
 dependencies = [
  "bitflags 2.13.2",
  "cfg-if",
  "foreign-types",
  "libc",
- "once_cell",
  "openssl-macros",
  "openssl-sys",
 ]
@@ -3447,9 +3446,9 @@ checksum = "ff011a302c396a5197692431fc1948019154afc178baf7d8e37367442a4601cf"
 
 [[package]]
 name = "openssl-sys"
-version = "0.9.103"
+version = "0.9.118"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7f9e8deee91df40a943c71b917e5874b951d32a802526c85721ce3b776c929d6"
+checksum = "19c413d6ec9ebaf5e1c829d355cb3e9f783778d700f135be0921d52fce3c60ae"
 dependencies = [
  "cc",
  "libc",
@@ -4291,7 +4290,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys 0.12.1",
- "windows-sys 0.59.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -4840,7 +4839,7 @@ dependencies = [
 
 [[package]]
 name = "swh-graph"
-version = "13.0.1"
+version = "13.1.0"
 dependencies = [
  "anyhow",
  "ar_row",
@@ -4898,7 +4897,7 @@ dependencies = [
 
 [[package]]
 name = "swh-graph-grpc-server"
-version = "13.0.1"
+version = "13.1.0"
 dependencies = [
  "anyhow",
  "async-scoped",
@@ -4932,7 +4931,7 @@ dependencies = [
 
 [[package]]
 name = "swh-subgrapher"
-version = "13.0.1"
+version = "13.1.0"
 dependencies = [
  "anyhow",
  "clap",
@@ -4946,7 +4945,7 @@ dependencies = [
 
 [[package]]
 name = "swh_graph_pyo3"
-version = "13.0.1"
+version = "13.1.0"
 dependencies = [
  "pyo3",
  "swh-graph",
@@ -5066,10 +5065,10 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand",
- "getrandom 0.4.1",
+ "getrandom 0.3.2",
  "once_cell",
  "rustix 1.1.5",
- "windows-sys 0.59.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -5088,7 +5087,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "230a1b821ccbd75b185820a1f1ff7b14d21da1e442e22c0863ea5f08771a8874"
 dependencies = [
  "rustix 1.1.5",
- "windows-sys 0.59.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -5921,9 +5920,9 @@ dependencies = [
 
 [[package]]
 name = "webgraph-algo"
-version = "0.7.0"
+version = "0.7.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8805ae03eb62fea2c989a5cfe21d2637ff6f2b55561b82a946f62ca6efc545cc"
+checksum = "e2278147dee78c2b8f0e09b32d2c053c47d5815ec3ce7a9ca74991896ab2174a"
 dependencies = [
  "anyhow",
  "card-est-array",

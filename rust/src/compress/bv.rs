@@ -136,6 +136,17 @@ pub fn edge_labels<MPHF: LoadableSwhidMphf + Sync, R: ExportTableReader>(
     // Avoid empty partitions at the end when there are very few nodes
     let num_lenders = num_nodes.div_ceil(nodes_per_partition);
 
+    let mut pl = concurrent_progress_logger!(
+        display_memory = true,
+        item_name = "arc",
+        local_speed = true,
+        expected_updates = Some(
+            estimate_edge_count::<R>(&dataset_dir, allowed_node_types)
+                .context("Could not estimate edge count")? as usize,
+        ),
+    );
+    pl.start("Reading arcs");
+
     let labeled_arcs_counters = thread_local::ThreadLocal::new();
 
     let sorted_arcs = ParSortedLabeledGraphConf::default()
@@ -147,8 +158,13 @@ pub fn edge_labels<MPHF: LoadableSwhidMphf + Sync, R: ExportTableReader>(
             iter_labeled_arcs::<R>(&dataset_dir, allowed_node_types, label_name_hasher)
                 .context("Could not open input files to read arcs")?
                 .map_init(
-                    || labeled_arcs_counters.get_or(AtomicUsize::default),
-                    |labeled_arcs_counter, (src, dst, label)| -> Result<_> {
+                    || {
+                        (
+                            pl.clone(),
+                            labeled_arcs_counters.get_or(AtomicUsize::default),
+                        )
+                    },
+                    |(thread_pl, labeled_arcs_counter), (src, dst, label)| -> Result<_> {
                         labeled_arcs_counter.fetch_add(1, Ordering::Relaxed);
                         let mut src = mph.hash_str_array(&src).ok_or_else(|| {
                             anyhow!("Unknown SWHID {:?}", String::from_utf8_lossy(&src))
@@ -163,11 +179,13 @@ pub fn edge_labels<MPHF: LoadableSwhidMphf + Sync, R: ExportTableReader>(
                         assert!(dst < num_nodes, "dst node id is greater than {num_nodes}");
                         let src = order.get(src).expect("Could not permute src");
                         let dst = order.get(dst).expect("Could not permute dst");
+                        thread_pl.light_update();
                         Ok(((src, dst), label))
                     },
                 ),
         )
         .context("Could not sort pairs")?;
+    pl.done();
     let (boundaries, iters) = sorted_arcs.into_parts();
 
     // Somewhat incorrect, we would need Ordering::Release here (and Ordering::Acquire in the
