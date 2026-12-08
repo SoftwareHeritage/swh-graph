@@ -109,6 +109,7 @@ pub fn main() -> Result<()> {
                 item_name = "node",
                 log_interval = args.log_interval_arg.log_interval
             ];
+            pl.start("Reading graph...");
 
             webgraph::graphs::bvgraph::store_ef_with_data(
                 num_nodes,
@@ -138,6 +139,7 @@ pub fn main() -> Result<()> {
                 item_name = "node",
                 log_interval = args.log_interval_arg.log_interval
             ];
+            pl.start("Reading labels...");
 
             webgraph::graphs::bvgraph::store_ef_with_data(
                 num_nodes,
