@@ -69,11 +69,11 @@ def test_compressgraph(tmpdir, workers):
     compression_meta_path = tmpdir / "compressed_graph/meta/compression.json"
     compression_meta = json.loads(compression_meta_path.read_text())
 
-    assert compression_meta[0]["conf"]["batch_size"] == 1000
-    for step in compression_meta[0]["steps"]:
+    assert compression_meta["conf"]["batch_size"] == 1000
+    for step in compression_meta["steps"]:
         assert step["conf"]["batch_size"] == 1000
 
-    assert compression_meta[0]["object_types"] == "cnt,dir,rev,rel,snp,ori"
+    assert compression_meta["object_types"] == "cnt,dir,rev,rel,snp,ori"
 
     with open(
         "swh/graph/example_dataset/compressed/example.property.author_timestamp.bin",
@@ -245,11 +245,11 @@ def test_compressgraph_partial(tmpdir, workers, object_types):
     compression_meta_path = tmpdir / "compressed_graph/meta/compression.json"
     compression_meta = json.loads(compression_meta_path.read_text())
 
-    assert compression_meta[0]["conf"]["batch_size"] == 1000
-    for step in compression_meta[0]["steps"]:
+    assert compression_meta["conf"]["batch_size"] == 1000
+    for step in compression_meta["steps"]:
         assert step["conf"]["batch_size"] == 1000
 
-    assert compression_meta[0]["object_types"] == object_types
+    assert compression_meta["object_types"] == object_types
 
 
 @pytest.mark.parametrize("previous_graph", ["disjoint", "subset", "equal", "superset"])
@@ -346,11 +346,11 @@ def test_compressgraph_from_previous_graph(tmpdir, previous_graph):
     compression_meta_path = tmpdir / "compressed_graph/meta/compression.json"
     compression_meta = json.loads(compression_meta_path.read_text())
 
-    assert compression_meta[0]["conf"]["batch_size"] == 1000
-    for step in compression_meta[0]["steps"]:
+    assert compression_meta["conf"]["batch_size"] == 1000
+    for step in compression_meta["steps"]:
         assert step["conf"]["batch_size"] == 1000
 
-    assert compression_meta[0]["object_types"] == "cnt,dir,rev,rel,snp,ori"
+    assert compression_meta["object_types"] == "cnt,dir,rev,rel,snp,ori"
 
     with open(
         "swh/graph/example_dataset/compressed/example.property.author_timestamp.bin",

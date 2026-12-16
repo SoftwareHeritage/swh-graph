@@ -1617,28 +1617,24 @@ class CompressGraph(luigi.Task):
         with open(self._export_meta().path, "wb") as fd:
             fd.write((self.local_export_path / "meta" / "export.json").read_bytes())
 
-        if self._compression_meta().exists():
-            with self._compression_meta().open("r") as fd:
-                meta = json.load(fd)
-        else:
-            meta = []
+        assert (
+            not self._compression_meta().exists()
+        ), f"{self._compression_meta()} already exists"
 
-        meta.append(
-            {
-                "steps": steps,
-                "start": min(step["start"] for step in steps),
-                "end": max(step["end"] for step in steps),
-                "total_runtime": sum(step["runtime"] for step in steps),
-                "object_types": ",".join(self.object_types),
-                "hostname": socket.getfqdn(),
-                "conf": conf,
-                "graph_name": self.dataset_name,
-                "tool": {
-                    "name": "swh.graph",
-                    "version": version("swh.graph"),
-                },
-            }
-        )
+        meta = {
+            "steps": steps,
+            "start": min(step["start"] for step in steps),
+            "end": max(step["end"] for step in steps),
+            "total_runtime": sum(step["runtime"] for step in steps),
+            "object_types": ",".join(self.object_types),
+            "hostname": socket.getfqdn(),
+            "conf": conf,
+            "graph_name": self.dataset_name,
+            "tool": {
+                "name": "swh.graph",
+                "version": version("swh.graph"),
+            },
+        }
         with self._compression_meta().open("w") as fd:
             json.dump(meta, fd, indent=4)
 

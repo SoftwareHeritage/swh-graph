@@ -95,7 +95,7 @@ def test_stats(graph_grpc_stub):
         "dir:cnt": 8,
     }
     assert stats.export_name == "example"
-    assert stats.graph_name == ""
+    assert stats.graph_name == "example_graph"
 
 
 def test_leaves(graph_grpc_stub):
